@@ -398,39 +398,7 @@ button:focus-visible {
   }
 }
 
-
-
-/* Language switch cross-fade */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.3s;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-::view-transition-old(root) {
-  animation-name: locale-out;
-}
-
-::view-transition-new(root) {
-  animation-name: locale-in;
-}
-
-@keyframes locale-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes locale-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
+/* The hero intro plays once per visit, never again after a language switch */
+[data-intro-played] .fade-up {
+  animation: none;
 }

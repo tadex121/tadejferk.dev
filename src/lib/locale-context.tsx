@@ -11,12 +11,6 @@ import { useRouter } from "next/navigation";
 import { dictionaries, type Locale } from "./dictionaries";
 import { LOCALE_PATHS } from "./site";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-const TRANSITION_TIMEOUT_MS = 1200;
-
-// Each language page mounts its own provider, so the pending cross-fade lives outside React.
-let finishPendingTransition: (() => void) | null = null;
-
 type LocaleContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
@@ -24,11 +18,26 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
+const LOCALE_SWITCH_ATTRIBUTE = "localeSwitch";
+const LOCALE_SWITCH_SETTLE_MS = 600;
+const INTRO_PLAYED_ATTRIBUTE = "introPlayed";
+const INTRO_DURATION_MS = 1600;
+
+// True right after a language switch, so the new page skips its entrance animations.
+export function isLocaleSwitching() {
+  return (
+    typeof document !== "undefined" &&
+    document.documentElement.dataset[LOCALE_SWITCH_ATTRIBUTE] !== undefined
+  );
+}
+
 export function LocaleProvider({
   locale,
+  alternatePaths = LOCALE_PATHS,
   children,
 }: {
   locale: Locale;
+  alternatePaths?: Record<Locale, string>;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -38,35 +47,36 @@ export function LocaleProvider({
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // The cross-fade waits until the other language page has rendered.
+  // Once the hero intro has run, it must never replay when a language page remounts.
   useEffect(() => {
-    finishPendingTransition?.();
-    finishPendingTransition = null;
+    const root = document.documentElement;
+    if (root.dataset[INTRO_PLAYED_ATTRIBUTE] !== undefined) return;
+    const timer = window.setTimeout(() => {
+      root.dataset[INTRO_PLAYED_ATTRIBUTE] = "";
+    }, INTRO_DURATION_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    router.prefetch(LOCALE_PATHS[locale === "sl" ? "en" : "sl"]);
-  }, [locale, router]);
+    if (!isLocaleSwitching()) return;
+    const timer = window.setTimeout(() => {
+      delete document.documentElement.dataset[LOCALE_SWITCH_ATTRIBUTE];
+    }, LOCALE_SWITCH_SETTLE_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    router.prefetch(alternatePaths[locale === "sl" ? "en" : "sl"]);
+  }, [alternatePaths, locale, router]);
 
   const setLocale = useCallback(
     (next: Locale) => {
       if (next === locale) return;
-      const navigate = () => router.push(LOCALE_PATHS[next], { scroll: false });
-      const reduceMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
-      if (reduceMotion || typeof document.startViewTransition !== "function") {
-        navigate();
-        return;
-      }
-      document.startViewTransition(
-        () =>
-          new Promise<void>((resolve) => {
-            finishPendingTransition = resolve;
-            window.setTimeout(resolve, TRANSITION_TIMEOUT_MS);
-            navigate();
-          }),
-      );
+      document.documentElement.dataset[LOCALE_SWITCH_ATTRIBUTE] = "";
+      document.documentElement.dataset[INTRO_PLAYED_ATTRIBUTE] = "";
+      router.push(alternatePaths[next], { scroll: false });
     },
-    [locale, router],
+    [alternatePaths, locale, router],
   );
 
   return (

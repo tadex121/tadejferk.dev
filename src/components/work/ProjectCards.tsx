@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { caseStudyPath } from "@/lib/case-studies";
 import TiltCard from "./TiltCard";
 import FutwizardSimulator from "./FutwizardSimulator";
 import ScrollPreview from "./ScrollPreview";
@@ -38,6 +40,26 @@ function ExternalArrow() {
   );
 }
 
+function CaseStudyArrow() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="transition-transform group-hover:translate-x-0.5"
+    >
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
 function BrowserBar({ url, badge }: { url: string; badge?: string }) {
   return (
     <div className="flex items-center gap-2.5 border-b border-line px-4 py-3">
@@ -57,14 +79,12 @@ function BrowserBar({ url, badge }: { url: string; badge?: string }) {
 }
 
 export function FutwizardCard() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   return (
     <TiltCard className="md:col-span-2">
-      <a
-        href={PROJECT_LINKS.futwizard}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        href={caseStudyPath(locale, "futwizard")}
         className="group flex h-full cursor-pointer flex-col gap-7 p-7 sm:p-9"
       >
         <Glow className="-top-10 -right-10 opacity-35" color="var(--accent)" />
@@ -95,8 +115,8 @@ export function FutwizardCard() {
               {t.work.futwizard.description}
             </p>
             <span className="glass btn-glass mt-6 inline-flex h-11 items-center gap-2 rounded-full px-4.5 text-sm font-medium">
-              futwizard.com
-              <ExternalArrow />
+              {t.work.caseStudy}
+              <CaseStudyArrow />
             </span>
           </div>
         </div>
@@ -109,20 +129,18 @@ export function FutwizardCard() {
         </div>
 
         <StackTags items={FUTWIZARD_STACK} />
-      </a>
+      </Link>
     </TiltCard>
   );
 }
 
 export function ParcelRadarCard() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   return (
     <TiltCard>
-      <a
-        href={PROJECT_LINKS.parcelRadar}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        href={caseStudyPath(locale, "parcel-radar")}
         className="group flex h-full cursor-pointer flex-col p-7 sm:p-8"
       >
         <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-2xl border border-line-strong lg:aspect-auto lg:min-h-56 lg:flex-1">
@@ -165,10 +183,14 @@ export function ParcelRadarCard() {
             </div>
           ))}
         </dl>
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <StackTags items={PARCEL_RADAR_STACK} />
+          <span className="glass btn-glass inline-flex h-11 items-center gap-2 rounded-full px-4.5 text-sm font-medium">
+            {t.work.caseStudy}
+            <CaseStudyArrow />
+          </span>
         </div>
-      </a>
+      </Link>
     </TiltCard>
   );
 }

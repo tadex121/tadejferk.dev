@@ -35,6 +35,7 @@ export type Dictionary = {
     live: string;
     visit: string;
     scrollHint: string;
+    caseStudy: string;
     futwizard: { description: string; simulatorNote: string };
     parcelRadar: { description: string; stats: { value: string; label: string }[] };
     saas: { title: string; description: string; screenshotAlt: string };
@@ -105,7 +106,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       liveStatus: "V živo",
       products: [
         { kind: "futwizard", name: "Futwizard", domain: "futwizard.com", metric: "200+ uporabnikov" },
-        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "362.000 parcel" },
+        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "854.000 parcel" },
         { kind: "denmotion", name: "Denmotion Sports", domain: "denmotionsports.com", metric: "Spletna trgovina" },
         { kind: "atlas", name: "Atlas Commerce", domain: "atlas.kdigital.si", metric: "E-commerce platforma" },
       ],
@@ -121,6 +122,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       live: "V živo",
       visit: "Obiščite stran",
       scrollHint: "Scrollajte",
+      caseStudy: "Kako je nastalo",
       futwizard: {
         description:
           "Chrome razširitev za EA FC Ultimate Team, ki samodejno reši SBC izzive, tudi večdelne, in pove, ali se nagrada splača. Mesečne naročnine prek Stripa, mobilna aplikacija v pripravi.",
@@ -130,8 +132,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         description:
           "Vsak dan zbere nove oglase za gradbene parcele in jih poveže s katastrom, poplavnimi območji in dejanskimi prodajnimi cenami. Kupec v minuti vidi, ali je parcela vredna ogleda.",
         stats: [
-          { value: "362.000", label: "parcel v bazi" },
-          { value: "6", label: "občin" },
+          { value: "854.000", label: "parcel v bazi" },
+          { value: "26", label: "občin" },
           { value: "Dnevno", label: "osveževanje" },
         ],
       },
@@ -248,7 +250,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       liveStatus: "Live",
       products: [
         { kind: "futwizard", name: "Futwizard", domain: "futwizard.com", metric: "200+ users" },
-        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "362,000 plots" },
+        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "854,000 plots" },
         { kind: "denmotion", name: "Denmotion Sports", domain: "denmotionsports.com", metric: "Online store" },
         { kind: "atlas", name: "Atlas Commerce", domain: "atlas.kdigital.si", metric: "E-commerce platform" },
       ],
@@ -264,6 +266,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       live: "Live",
       visit: "Visit site",
       scrollHint: "Scroll",
+      caseStudy: "How it was built",
       futwizard: {
         description:
           "Chrome extension for EA FC Ultimate Team that auto-solves SBC challenges, multi-part ones included, and tells you whether the reward is worth it. Monthly subscriptions via Stripe, mobile app in progress.",
@@ -273,8 +276,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         description:
           "Collects new building-plot listings every day and joins them with the land registry, flood zones and real sale prices. A buyer sees in a minute whether a plot is worth a visit.",
         stats: [
-          { value: "362,000", label: "plots indexed" },
-          { value: "6", label: "municipalities" },
+          { value: "854,000", label: "plots indexed" },
+          { value: "26", label: "municipalities" },
           { value: "Daily", label: "refresh" },
         ],
       },

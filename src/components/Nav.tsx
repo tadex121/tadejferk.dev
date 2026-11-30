@@ -9,14 +9,16 @@ const LOCALES: { value: Locale; label: string }[] = [
   { value: "en", label: "EN" },
 ];
 
-export default function Nav() {
+// On a subpage the section links point back to the home page of the current language.
+export default function Nav({ homePath }: { homePath?: string }) {
   const { locale, setLocale, t } = useLocale();
+  const sectionHref = (id: string) => `${homePath ?? ""}#${id}`;
 
   const links = [
-    { href: `#${SECTION_IDS.work}`, label: t.nav.work },
-    { href: `#${SECTION_IDS.about}`, label: t.nav.about },
-    { href: `#${SECTION_IDS.services}`, label: t.nav.services },
-    { href: `#${SECTION_IDS.contact}`, label: t.nav.contact },
+    { href: sectionHref(SECTION_IDS.work), label: t.nav.work },
+    { href: sectionHref(SECTION_IDS.about), label: t.nav.about },
+    { href: sectionHref(SECTION_IDS.services), label: t.nav.services },
+    { href: sectionHref(SECTION_IDS.contact), label: t.nav.contact },
   ];
 
   return (
@@ -29,7 +31,7 @@ export default function Nav() {
       </a>
       <nav className="glass glass-nav fade-up flex items-center justify-between gap-4 rounded-full py-2.5 pr-2.5 pl-5">
         <a
-          href={`#${SECTION_IDS.top}`}
+          href={homePath ?? `#${SECTION_IDS.top}`}
           aria-label="Tadej Ferk"
           className="flex cursor-pointer items-end gap-1 py-3 pl-1 text-[1.375rem] leading-none font-extrabold tracking-[0.16em] transition-opacity hover:opacity-80"
         >
@@ -72,7 +74,7 @@ export default function Nav() {
             ))}
           </div>
           <a
-            href={`#${SECTION_IDS.contact}`}
+            href={sectionHref(SECTION_IDS.contact)}
             className="btn-primary inline-flex h-11 cursor-pointer items-center rounded-full bg-button px-4 text-sm font-semibold text-button-ink sm:px-4.5"
           >
             {t.nav.cta}

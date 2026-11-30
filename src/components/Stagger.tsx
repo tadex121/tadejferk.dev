@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { isLocaleSwitching } from "@/lib/locale-context";
 
 const ENTER_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -33,7 +34,7 @@ export function Stagger({ children, className, as = "div" }: StaggerProps) {
     <Component
       className={className}
       variants={containerVariants}
-      initial="hidden"
+      initial={isLocaleSwitching() ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-12% 0px" }}
     >

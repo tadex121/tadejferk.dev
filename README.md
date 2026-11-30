@@ -13,7 +13,8 @@ Source of my portfolio site: **[tadejferk.dev](https://tadejferk.dev)** (Sloveni
 ## Highlights
 
 - Two locales on real URLs (`/` and `/en`) sharing one root layout, with `hreflang`, per-locale Open Graph data and a sitemap
-- Language switch as a client-side navigation with a View Transitions cross-fade that keeps the scroll position
+- Instant language switch as a client-side navigation that keeps the scroll position and never replays entrance animations
+- "How it was built" pages for Futwizard and Parcel Radar (`/projekti/*`, `/en/projects/*`), generated statically from typed content in `src/lib/case-studies/`
 - Project screenshots served as AVIF/WebP through `next/image`
 - Accessibility: skip link, visible focus styles, reduced-motion support in CSS and Framer Motion, labelled controls
 
@@ -30,8 +31,8 @@ The contact form needs `RESEND_API_KEY` and `CONTACT_TO_EMAIL`; without them the
 
 ```
 src/
-  app/            routes (/, /en), root layout, API route, sitemap, robots
-  components/     page sections (hero, work, about, services, contact)
-  lib/            dictionaries (SL/EN copy), site config, locale context
+  app/            routes (/, /en, /projekti/[slug], /en/projects/[slug]), root layout, API route, sitemap, robots
+  components/     page sections (hero, work, about, services, contact) and case study pages
+  lib/            dictionaries (SL/EN copy), case study content, site config, locale context
 public/showcase/  project screenshots
 ```

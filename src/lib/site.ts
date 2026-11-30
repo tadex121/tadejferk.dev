@@ -19,17 +19,19 @@ export const LOCALE_PATHS: Record<Locale, string> = { sl: "/", en: "/en" };
 
 export const SITE_COPY: Record<
   Locale,
-  { path: string; ogLocale: string; description: string }
+  { path: string; ogLocale: string; ogImage: string; description: string }
 > = {
   sl: {
     path: LOCALE_PATHS.sl,
     ogLocale: "sl_SI",
+    ogImage: "/og.png",
     description:
       "Tadej Ferk, software engineer iz okolice Ljubljane. Spletne aplikacije in trgovine od ideje do produkcije, z Laravelom, TypeScriptom, Vue in Reactom.",
   },
   en: {
     path: LOCALE_PATHS.en,
     ogLocale: "en_US",
+    ogImage: "/og-en.png",
     description:
       "Tadej Ferk, software engineer near Ljubljana, Slovenia. Web apps and online stores from idea to production, built with Laravel, TypeScript, Vue and React.",
   },
@@ -62,13 +64,15 @@ export function buildMetadata(locale: Locale): Metadata {
       description: copy.description,
       locale: copy.ogLocale,
       alternateLocale: [SITE_COPY[otherLocale].ogLocale],
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_TITLE }],
+      images: [
+        { url: copy.ogImage, width: 1200, height: 630, alt: SITE_TITLE },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: SITE_TITLE,
       description: copy.description,
-      images: ["/og.png"],
+      images: [copy.ogImage],
     },
   };
 }
