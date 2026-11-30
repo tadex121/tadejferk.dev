@@ -15,7 +15,7 @@ export default function About() {
     >
       <div>
         <SectionHeading
-          index="02"
+          index="03"
           label={t.about.label}
           title={t.about.title}
           emphasis={t.about.emphasis}

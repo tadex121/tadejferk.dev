@@ -6,10 +6,25 @@ type TimelineEntry = { period: string; title: string; description: string };
 export type ServiceKind = "web" | "shop" | "ai" | "mobile";
 export type ProductKind = "futwizard" | "parcelRadar" | "denmotion" | "atlas";
 
-type Service = { kind: ServiceKind; title: string; description: string; example: string; exampleUrl?: string; inProgress?: boolean };
+type Service = {
+  kind: ServiceKind;
+  title: string;
+  description: string;
+  example: string;
+  exampleUrl?: string;
+  inProgress?: boolean;
+};
 
 export type Dictionary = {
-  nav: { work: string; about: string; services: string; contact: string; cta: string; language: string; skip: string };
+  nav: {
+    work: string;
+    about: string;
+    services: string;
+    contact: string;
+    cta: string;
+    language: string;
+    skip: string;
+  };
   hero: {
     badge: string;
     role: string;
@@ -19,10 +34,17 @@ export type Dictionary = {
     subtitle: string;
     ctaWork: string;
     ctaContact: string;
-    stats: { value: string; label: string }[];
+    contactTitle: string;
+    experience: { value: string; label: string };
+    highlight: { value: string; label: string };
     liveTitle: string;
     liveStatus: string;
-    products: { kind: ProductKind; name: string; domain: string; metric: string }[];
+    products: {
+      kind: ProductKind;
+      name: string;
+      domain: string;
+      metric: string;
+    }[];
   };
   techLabel: string;
   work: {
@@ -37,9 +59,14 @@ export type Dictionary = {
     scrollHint: string;
     caseStudy: string;
     futwizard: { description: string; simulatorNote: string };
-    parcelRadar: { description: string; stats: { value: string; label: string }[] };
+    parcelRadar: {
+      description: string;
+      stats: { value: string; label: string }[];
+    };
     saas: { title: string; description: string; screenshotAlt: string };
     denmotion: { description: string; server: string; screenshotAlt: string };
+    nutrisafe: { description: string; screenshotAlt: string };
+    nkDol: { tag: string; description: string; screenshotAlt: string };
   };
   about: {
     label: string;
@@ -48,7 +75,14 @@ export type Dictionary = {
     paragraphs: string[];
     timeline: TimelineEntry[];
   };
-  services: { label: string; title: string; emphasis: string; exampleLabel: string; inProgressLabel: string; items: Service[] };
+  services: {
+    label: string;
+    title: string;
+    emphasis: string;
+    exampleLabel: string;
+    inProgressLabel: string;
+    items: Service[];
+  };
   contact: {
     title: string;
     emphasis: string;
@@ -90,25 +124,49 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       badge: "Odprt za nove projekte",
       role: "Software engineer · Ljubljana",
-      titleStart: "Spletne aplikacije",
+      titleStart: "Aplikacije",
       titleJoin: "od ideje",
       titleEmphasis: "do produkcije.",
       subtitle:
-        "Software engineer iz okolice Ljubljane. Podjetjem in startupom zgradim spletno aplikacijo ali trgovino in jo pripeljem do prvih plačujočih uporabnikov. Laravel, TypeScript, Vue in React.",
+        "Software engineer iz okolice Ljubljane. Podjetjem in startupom zgradim aplikacijo ali spletno trgovino in jo pripeljem do prvih plačujočih uporabnikov. Laravel, TypeScript, Vue in React.",
       ctaWork: "Oglejte si projekte",
       ctaContact: "Pišite mi",
-      stats: [
-        { value: "5+", label: "let razvoja" },
-        { value: "4", label: "projekti v živo" },
-        { value: "200+", label: "uporabnikov Futwizarda" },
-      ],
+      contactTitle: "Povežimo se.",
+      experience: {
+        value: "5+",
+        label: "let profesionalnega razvoja spletnih aplikacij",
+      },
+      highlight: {
+        value: "2.400+",
+        label: "rešenih SBC izzivov za 200+ igralcev",
+      },
       liveTitle: "V produkciji",
       liveStatus: "V živo",
       products: [
-        { kind: "futwizard", name: "Futwizard", domain: "futwizard.com", metric: "200+ uporabnikov" },
-        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "854.000 parcel" },
-        { kind: "denmotion", name: "Denmotion Sports", domain: "denmotionsports.com", metric: "Spletna trgovina" },
-        { kind: "atlas", name: "Atlas Commerce", domain: "atlas.kdigital.si", metric: "E-commerce platforma" },
+        {
+          kind: "futwizard",
+          name: "Futwizard",
+          domain: "futwizard.com",
+          metric: "200+ uporabnikov",
+        },
+        {
+          kind: "parcelRadar",
+          name: "Parcel Radar",
+          domain: "radar.kdigital.si",
+          metric: "854.000 parcel",
+        },
+        {
+          kind: "denmotion",
+          name: "Denmotion Sports",
+          domain: "denmotionsports.com",
+          metric: "Spletna trgovina",
+        },
+        {
+          kind: "atlas",
+          name: "Atlas Commerce",
+          domain: "atlas.kdigital.si",
+          metric: "E-commerce platforma",
+        },
       ],
     },
     techLabel: "Tehnologije",
@@ -116,7 +174,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Izbrani projekti",
       title: "Zgrajeno in",
       emphasis: "v uporabi.",
-      subtitle: "Lastni produkti in projekti za stranke, od Chrome razširitev do spletnih trgovin.",
+      subtitle:
+        "Lastni produkti in projekti za stranke, od Chrome razširitev do spletnih trgovin.",
       own: "Lastni produkt",
       client: "Za stranko",
       live: "V živo",
@@ -149,6 +208,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
         server: "Lasten strežnik",
         screenshotAlt: "Spletna trgovina Denmotion Sports",
       },
+      nutrisafe: {
+        description:
+          "Mobilna aplikacija, ki s fotografije deklaracije prebere sestavine in pove, ali je živilo varno za vašo dieto. Naročnina prek App Stora.",
+        screenshotAlt: "Spletna stran NutriSafe",
+      },
+      nkDol: {
+        tag: "Za stranko · Šport",
+        description:
+          "Spletna stran in administracija Nogometnega kluba Dol: prijave, prisotnost na treningih, obračun trenerjev in analiza treningov.",
+        screenshotAlt: "Spletna stran NK Dol",
+      },
     },
     about: {
       label: "O meni",
@@ -162,7 +232,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           period: "2023 - danes",
           title: "Software engineer v SaaS produktni ekipi",
-          description: "Razvoj novih funkcionalnosti v velikem SaaS sistemu, optimizacija poizvedb na velikih podatkih in testi.",
+          description:
+            "Razvoj novih funkcionalnosti v velikem SaaS sistemu, optimizacija poizvedb na velikih podatkih in testi.",
         },
         {
           period: "Za stranke",
@@ -171,7 +242,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
         {
           period: "Lastni produkti",
-          title: "Futwizard, Parcel Radar",
+          title: "Futwizard, Parcel Radar, NutriSafe",
           description: "Razvoj, strežniki, plačila in podpora uporabnikom.",
         },
       ],
@@ -183,13 +254,36 @@ export const dictionaries: Record<Locale, Dictionary> = {
       exampleLabel: "Primer",
       inProgressLabel: "V razvoju",
       items: [
-        { kind: "web", title: "Spletne aplikacije", description: "Od prve verzije (MVP) do produkcije in vzdrževanja po zagonu.", example: "Parcel Radar", exampleUrl: PROJECT_LINKS.parcelRadar },
-        { kind: "shop", title: "Spletne trgovine", description: "Trgovina po meri s plačili, gostovanjem in selitvijo s stare platforme.", example: "Denmotion Sports", exampleUrl: PROJECT_LINKS.denmotion },
-        { kind: "ai", title: "AI integracije", description: "Samodejni opisi izdelkov, odgovori na pogosta vprašanja in avtomatizacije, ki prihranijo ročno delo.", example: "Atlas Commerce", inProgress: true },
+        {
+          kind: "web",
+          title: "Spletne aplikacije",
+          description:
+            "Od prve verzije (MVP) do produkcije in vzdrževanja po zagonu.",
+          example: "Parcel Radar",
+          exampleUrl: PROJECT_LINKS.parcelRadar,
+        },
+        {
+          kind: "shop",
+          title: "Spletne trgovine",
+          description:
+            "Trgovina po meri s plačili, gostovanjem in selitvijo s stare platforme.",
+          example: "Denmotion Sports",
+          exampleUrl: PROJECT_LINKS.denmotion,
+        },
+        {
+          kind: "ai",
+          title: "AI integracije",
+          description:
+            "Samodejni opisi izdelkov, odgovori na pogosta vprašanja in avtomatizacije, ki prihranijo ročno delo.",
+          example: "Atlas Commerce",
+          exampleUrl: PROJECT_LINKS.saas,
+          inProgress: true,
+        },
         {
           kind: "mobile",
           title: "Mobilne aplikacije",
-          description: "Aplikacije za iOS in Android, ki uporabljajo isti sistem kot vaša spletna stran.",
+          description:
+            "Aplikacije za iOS in Android, ki uporabljajo isti sistem kot vaša spletna stran.",
           example: "NutriSafe (App Store)",
           exampleUrl: PROJECT_LINKS.nutrisafe,
         },
@@ -198,11 +292,16 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       title: "Imate projekt v mislih?",
       emphasis: "Pogovorimo se.",
-      subtitle: "Opišite, kaj potrebujete, v nekaj stavkih. V 2 delovnih dneh vam odgovorim z oceno časa in naslednjimi koraki.",
+      subtitle:
+        "Opišite, kaj potrebujete, v nekaj stavkih. V 2 delovnih dneh vam odgovorim z oceno časa in naslednjimi koraki.",
       cta: "Pošljite sporočilo",
       close: "Zapri obrazec",
       footerLeft: "Tadej Ferk · Ljubljana, Slovenija",
-      steps: ["Kratek uvodni pogovor", "Pisna ponudba s fiksno ceno in časovnico", "Redni prikaz napredka"],
+      steps: [
+        "Kratek uvodni pogovor",
+        "Pisna ponudba s fiksno ceno in časovnico",
+        "Redni prikaz napredka",
+      ],
       form: {
         nameLabel: "Ime",
         namePlaceholder: "Vaše ime",
@@ -213,7 +312,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         submit: "Pošlji",
         sending: "Pošiljam ...",
         success: "Hvala, sporočilo sem prejel. Odgovorim v 2 delovnih dneh.",
-        error: "Sporočila ni bilo mogoče poslati. Poskusite znova čez nekaj minut ali mi pišite na LinkedIn.",
+        error:
+          "Sporočila ni bilo mogoče poslati. Poskusite znova čez nekaj minut ali mi pišite na LinkedIn.",
         nameRequired: "Vpišite svoje ime.",
         emailRequired: "Vpišite svoj e-naslov.",
         emailInvalid: "E-naslov ni pravilen. Preverite ga.",
@@ -234,25 +334,46 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       badge: "Open to new projects",
       role: "Software engineer · Ljubljana",
-      titleStart: "Web applications",
+      titleStart: "Apps",
       titleJoin: "from idea",
       titleEmphasis: "to production.",
       subtitle:
-        "Software engineer near Ljubljana. I build web apps and online stores for businesses and startups, all the way to the first paying users. Laravel, TypeScript, Vue and React.",
+        "Software engineer near Ljubljana. I build apps and online stores for businesses and startups, all the way to the first paying users. Laravel, TypeScript, Vue and React.",
       ctaWork: "See my work",
       ctaContact: "Get in touch",
-      stats: [
-        { value: "5+", label: "years building software" },
-        { value: "4", label: "projects live" },
-        { value: "200+", label: "Futwizard users" },
-      ],
+      contactTitle: "Let's talk.",
+      experience: {
+        value: "5+",
+        label: "years of building web applications professionally",
+      },
+      highlight: { value: "2,400+", label: "SBCs solved for 200+ players" },
       liveTitle: "In production",
       liveStatus: "Live",
       products: [
-        { kind: "futwizard", name: "Futwizard", domain: "futwizard.com", metric: "200+ users" },
-        { kind: "parcelRadar", name: "Parcel Radar", domain: "radar.kdigital.si", metric: "854,000 plots" },
-        { kind: "denmotion", name: "Denmotion Sports", domain: "denmotionsports.com", metric: "Online store" },
-        { kind: "atlas", name: "Atlas Commerce", domain: "atlas.kdigital.si", metric: "E-commerce platform" },
+        {
+          kind: "futwizard",
+          name: "Futwizard",
+          domain: "futwizard.com",
+          metric: "200+ users",
+        },
+        {
+          kind: "parcelRadar",
+          name: "Parcel Radar",
+          domain: "radar.kdigital.si",
+          metric: "854,000 plots",
+        },
+        {
+          kind: "denmotion",
+          name: "Denmotion Sports",
+          domain: "denmotionsports.com",
+          metric: "Online store",
+        },
+        {
+          kind: "atlas",
+          name: "Atlas Commerce",
+          domain: "atlas.kdigital.si",
+          metric: "E-commerce platform",
+        },
       ],
     },
     techLabel: "Tech stack",
@@ -260,7 +381,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Selected work",
       title: "Built and",
       emphasis: "in use.",
-      subtitle: "Own products and client work, from Chrome extensions to online stores.",
+      subtitle:
+        "Own products and client work, from Chrome extensions to online stores.",
       own: "Own product",
       client: "Client work",
       live: "Live",
@@ -293,6 +415,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
         server: "Self-hosted",
         screenshotAlt: "Denmotion Sports online store",
       },
+      nutrisafe: {
+        description:
+          "A mobile app that reads the ingredients from a photo of the label and tells you whether the food is safe for your diet. Subscription through the App Store.",
+        screenshotAlt: "NutriSafe website",
+      },
+      nkDol: {
+        tag: "Client · Sports",
+        description:
+          "Website and admin for NK Dol football club: sign-ups, training attendance, coach payroll and training analysis.",
+        screenshotAlt: "NK Dol website",
+      },
     },
     about: {
       label: "About",
@@ -306,7 +439,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           period: "2023 - now",
           title: "Software engineer in a SaaS product team",
-          description: "Building new features in a large SaaS system, optimising queries on large datasets and writing tests.",
+          description:
+            "Building new features in a large SaaS system, optimising queries on large datasets and writing tests.",
         },
         {
           period: "Client work",
@@ -315,7 +449,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
         {
           period: "Own products",
-          title: "Futwizard, Parcel Radar",
+          title: "Futwizard, Parcel Radar, NutriSafe",
           description: "Development, servers, payments and user support.",
         },
       ],
@@ -327,20 +461,54 @@ export const dictionaries: Record<Locale, Dictionary> = {
       exampleLabel: "Example",
       inProgressLabel: "In progress",
       items: [
-        { kind: "web", title: "Web applications", description: "From the first version (MVP) to production and maintenance after launch.", example: "Parcel Radar", exampleUrl: PROJECT_LINKS.parcelRadar },
-        { kind: "shop", title: "E-commerce", description: "Custom stores with payments, hosting and migration from your old platform.", example: "Denmotion Sports", exampleUrl: PROJECT_LINKS.denmotion },
-        { kind: "ai", title: "AI integrations", description: "Automatic product descriptions, answers to common questions and automations that save manual work.", example: "Atlas Commerce", inProgress: true },
-        { kind: "mobile", title: "Mobile apps", description: "iOS and Android apps that share the same system as your website.", example: "NutriSafe (App Store)", exampleUrl: PROJECT_LINKS.nutrisafe },
+        {
+          kind: "web",
+          title: "Web applications",
+          description:
+            "From the first version (MVP) to production and maintenance after launch.",
+          example: "Parcel Radar",
+          exampleUrl: PROJECT_LINKS.parcelRadar,
+        },
+        {
+          kind: "shop",
+          title: "E-commerce",
+          description:
+            "Custom stores with payments, hosting and migration from your old platform.",
+          example: "Denmotion Sports",
+          exampleUrl: PROJECT_LINKS.denmotion,
+        },
+        {
+          kind: "ai",
+          title: "AI integrations",
+          description:
+            "Automatic product descriptions, answers to common questions and automations that save manual work.",
+          example: "Atlas Commerce",
+          exampleUrl: PROJECT_LINKS.saas,
+          inProgress: true,
+        },
+        {
+          kind: "mobile",
+          title: "Mobile apps",
+          description:
+            "iOS and Android apps that share the same system as your website.",
+          example: "NutriSafe (App Store)",
+          exampleUrl: PROJECT_LINKS.nutrisafe,
+        },
       ],
     },
     contact: {
       title: "Have a project in mind?",
       emphasis: "Let's talk.",
-      subtitle: "Describe what you need in a few sentences. Within 2 working days I'll reply with a time estimate and next steps.",
+      subtitle:
+        "Describe what you need in a few sentences. Within 2 working days I'll reply with a time estimate and next steps.",
       cta: "Send a message",
       close: "Close form",
       footerLeft: "Tadej Ferk · Ljubljana, Slovenia",
-      steps: ["Short intro call", "Written fixed-price proposal and timeline", "Regular progress demos"],
+      steps: [
+        "Short intro call",
+        "Written fixed-price proposal and timeline",
+        "Regular progress demos",
+      ],
       form: {
         nameLabel: "Name",
         namePlaceholder: "Your name",
@@ -350,8 +518,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
         messagePlaceholder: "What would you like to build?",
         submit: "Send",
         sending: "Sending...",
-        success: "Thanks, I got your message. I'll reply within 2 working days.",
-        error: "The message could not be sent. Try again in a few minutes or reach me on LinkedIn.",
+        success:
+          "Thanks, I got your message. I'll reply within 2 working days.",
+        error:
+          "The message could not be sent. Try again in a few minutes or reach me on LinkedIn.",
         nameRequired: "Enter your name.",
         emailRequired: "Enter your email.",
         emailInvalid: "That email doesn't look right. Please check it.",

@@ -15,6 +15,9 @@ Source of my portfolio site: **[tadejferk.dev](https://tadejferk.dev)** (Sloveni
 - Two locales on real URLs (`/` and `/en`) sharing one root layout, with `hreflang`, per-locale Open Graph data and a sitemap
 - Instant language switch as a client-side navigation that keeps the scroll position and never replays entrance animations
 - "How it was built" pages for Futwizard and Parcel Radar (`/projekti/*`, `/en/projects/*`), generated statically from typed content in `src/lib/case-studies/`
+- Bento hero: intro, portrait, contact, experience, live products and a Futwizard highlight as one grid that fits the first screen
+- Custom 404 page with links back to the projects
+- Per-locale Open Graph images plus a square portrait for search result thumbnails
 - Project screenshots served as AVIF/WebP through `next/image`
 - Accessibility: skip link, visible focus styles, reduced-motion support in CSS and Framer Motion, labelled controls
 

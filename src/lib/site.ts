@@ -15,6 +15,9 @@ const GOOGLE_SITE_VERIFICATION = "8GH-KEm2MKQQM8DzIh5d8UTffDXW4g4YxRkGe_bCGeI";
 export const SITE_NAME = "Tadej Ferk";
 export const SITE_TITLE = "Tadej Ferk - Software Engineer";
 
+// Square portrait card so search results show a full-height thumbnail instead of a letterboxed banner.
+export const SQUARE_IMAGE = "/og-square.png";
+
 export const LOCALE_PATHS: Record<Locale, string> = { sl: "/", en: "/en" };
 
 export const SITE_COPY: Record<
@@ -26,14 +29,14 @@ export const SITE_COPY: Record<
     ogLocale: "sl_SI",
     ogImage: "/og.png",
     description:
-      "Tadej Ferk, software engineer iz okolice Ljubljane. Spletne aplikacije in trgovine od ideje do produkcije, z Laravelom, TypeScriptom, Vue in Reactom.",
+      "Tadej Ferk, software engineer iz okolice Ljubljane. Aplikacije in spletne trgovine od ideje do produkcije, z Laravelom, TypeScriptom, Vue in Reactom.",
   },
   en: {
     path: LOCALE_PATHS.en,
     ogLocale: "en_US",
     ogImage: "/og-en.png",
     description:
-      "Tadej Ferk, software engineer near Ljubljana, Slovenia. Web apps and online stores from idea to production, built with Laravel, TypeScript, Vue and React.",
+      "Tadej Ferk, software engineer near Ljubljana, Slovenia. Apps and online stores from idea to production, built with Laravel, TypeScript, Vue and React.",
   },
 };
 
@@ -66,6 +69,7 @@ export function buildMetadata(locale: Locale): Metadata {
       alternateLocale: [SITE_COPY[otherLocale].ogLocale],
       images: [
         { url: copy.ogImage, width: 1200, height: 630, alt: SITE_TITLE },
+        { url: SQUARE_IMAGE, width: 1200, height: 1200, alt: SITE_TITLE },
       ],
     },
     twitter: {

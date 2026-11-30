@@ -5,6 +5,8 @@ import { Stagger } from "@/components/Stagger";
 import {
   DenmotionCard,
   FutwizardCard,
+  NkDolCard,
+  NutriSafeCard,
   ParcelRadarCard,
   SaasCard,
 } from "./ProjectCards";
@@ -18,7 +20,7 @@ export default function Work() {
     <section id={SECTION_IDS.work} className="pt-20 lg:pt-35 pb-10">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
-          index="01"
+          index="02"
           label={t.work.label}
           title={t.work.title}
           emphasis={t.work.emphasis}
@@ -33,6 +35,8 @@ export default function Work() {
         <ParcelRadarCard />
         <SaasCard />
         <DenmotionCard />
+        <NkDolCard />
+        <NutriSafeCard />
       </Stagger>
     </section>
   );

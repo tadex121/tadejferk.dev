@@ -35,9 +35,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
             </div>
             <TechMarquee />
             <div className={CONTAINER}>
+              <Services />
               <Work />
               <About />
-              <Services />
               <Contact />
             </div>
           </main>

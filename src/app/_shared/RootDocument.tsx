@@ -8,6 +8,7 @@ import {
   SITE_COPY,
   SITE_NAME,
   SITE_URL,
+  SQUARE_IMAGE,
 } from "@/lib/site";
 import { SOCIAL_LINKS } from "@/lib/site-links";
 
@@ -42,6 +43,7 @@ export default function RootDocument({
     name: SITE_NAME,
     url: `${SITE_URL}${SITE_COPY[lang].path}`,
     jobTitle: "Software Engineer",
+    image: `${SITE_URL}${SQUARE_IMAGE}`,
     description: SITE_COPY[lang].description,
     address: {
       "@type": "PostalAddress",

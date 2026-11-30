@@ -58,7 +58,7 @@ export default function Services() {
     <section id={SECTION_IDS.services} className="pt-20 lg:pt-35 pb-10">
       <div className="mb-12">
         <SectionHeading
-          index="03"
+          index="01"
           label={t.services.label}
           title={t.services.title}
           emphasis={t.services.emphasis}

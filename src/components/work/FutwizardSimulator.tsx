@@ -125,7 +125,7 @@ export default function FutwizardSimulator() {
   return (
     <div
       ref={containerRef}
-      className="relative min-h-[27rem] w-full overflow-hidden rounded-xl sm:aspect-[16/10] sm:min-h-0"
+      className="relative isolate min-h-[27rem] w-full transform-gpu overflow-hidden rounded-xl sm:aspect-[16/10] sm:min-h-0"
       aria-hidden="true"
     >
       <Image
@@ -133,7 +133,7 @@ export default function FutwizardSimulator() {
         alt=""
         fill
         sizes="(min-width: 1024px) 50rem, 90vw"
-        className="scale-105 object-cover object-left-top"
+        className="scale-110 object-cover object-left-top blur-md"
       />
       <div className="futwizard-sim absolute inset-0 flex items-center justify-center p-4">
         <div className="futwizard-sim-panel text-center">

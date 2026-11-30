@@ -15,9 +15,9 @@ export default function Nav({ homePath }: { homePath?: string }) {
   const sectionHref = (id: string) => `${homePath ?? ""}#${id}`;
 
   const links = [
+    { href: sectionHref(SECTION_IDS.services), label: t.nav.services },
     { href: sectionHref(SECTION_IDS.work), label: t.nav.work },
     { href: sectionHref(SECTION_IDS.about), label: t.nav.about },
-    { href: sectionHref(SECTION_IDS.services), label: t.nav.services },
     { href: sectionHref(SECTION_IDS.contact), label: t.nav.contact },
   ];
 

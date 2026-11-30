@@ -27,7 +27,7 @@ export const futwizardCaseStudy: CaseStudy = {
       stats: [
         { value: "200+", label: "uporabnikov" },
         { value: "134", label: "zahtev iz igre v testih" },
-        { value: "Pro", label: "naročnina prek Stripa" },
+        { value: "2.400+", label: "rešenih SBC izzivov" },
       ],
       problem: [
         "SBC izzivi v Ultimate Teamu imajo naložene zahteve: skupno oceno, kemijo, število igralcev iz lig, klubov in držav, redkost kart in točne ocene posameznih igralcev.",
@@ -92,7 +92,7 @@ export const futwizardCaseStudy: CaseStudy = {
       stats: [
         { value: "200+", label: "users" },
         { value: "134", label: "in-game requirements under test" },
-        { value: "Pro", label: "subscription via Stripe" },
+        { value: "2,400+", label: "SBCs solved" },
       ],
       problem: [
         "Squad Building Challenges in Ultimate Team stack requirements: team rating, chemistry, how many players from given leagues, clubs and nations, card rarity and exact player ratings.",

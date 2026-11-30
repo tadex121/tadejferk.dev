@@ -18,6 +18,7 @@ export const PROJECT_LINKS = {
   saas: "https://atlas.kdigital.si/",
   denmotion: "https://denmotionsports.com/",
   nutrisafe: "https://nutrisafe.app/",
+  nkDol: "https://nk-dol.si/",
 } as const;
 
 export const TECH_STACK = [

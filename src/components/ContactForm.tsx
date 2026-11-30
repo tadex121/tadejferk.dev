@@ -71,7 +71,7 @@ export default function ContactForm() {
   }
 
   const inputBase =
-    "w-full border-b bg-transparent py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-b-2";
+    "w-full border-b bg-transparent py-3 text-base sm:text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-b-2";
   const labelClasses =
     "mb-2 block font-mono text-xs text-ink-faint";
 
